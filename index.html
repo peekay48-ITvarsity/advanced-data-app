@@ -4,36 +4,217 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Fetch Data App</title>
+    <meta name="description" content="Advanced live API and weather dashboard">
+    <title>DataFlow | Fetch Dashboard</title>
     <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
 <body>
 
-    <div class="container">
+<div class="app">
 
-        <header>
-            <h1>Fetch Data App</h1>
-            <p>Retrieve information from an online API</p>
-        </header>
-
-        <div class="controls">
-            <input
-                type="text"
-                id="searchInput"
-                placeholder="Search users..."
-            >
-
-            <button onclick="fetchUsers()">
-                Refresh Data
-            </button>
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="logo">
+            <span class="logo-icon">D</span>
+            <span>DataFlow</span>
         </div>
 
-        <p id="status">Loading data...</p>
+        <p class="menu-label">MAIN MENU</p>
 
-        <div id="userContainer" class="user-container"></div>
+        <nav>
+            <a href="#dashboard" class="nav-link active">▦ Dashboard</a>
+            <a href="#weather" class="nav-link">☀ Weather</a>
+            <a href="#users" class="nav-link">♙ Users</a>
+        </nav>
 
-    </div>
+        <div class="sidebar-bottom">
+            <div class="profile">
+                <div class="avatar">DF</div>
+                <div>
+                    <strong>Administrator</strong>
+                    <small>Dashboard user</small>
+                </div>
+            </div>
+        </div>
+    </aside>
 
-    <script src="script.js"></script>
+    <!-- Main Content -->
+    <main class="main-content" id="dashboard">
+
+        <header class="topbar">
+            <div>
+                <h1>Dashboard</h1>
+                <p>Welcome to your live data workspace.</p>
+            </div>
+
+            <button class="refresh-btn" id="refreshAll">
+                ↻ Refresh All
+            </button>
+        </header>
+
+        <!-- Statistics -->
+        <section class="stats-grid">
+
+            <article class="stat-card">
+                <div class="stat-icon blue">♙</div>
+                <p>Total Users</p>
+                <h2 id="totalUsers">--</h2>
+                <small>Records from API</small>
+            </article>
+
+            <article class="stat-card">
+                <div class="stat-icon green">✓</div>
+                <p>Active Data</p>
+                <h2 id="activeUsers">--</h2>
+                <small>Available records</small>
+            </article>
+
+            <article class="stat-card">
+                <div class="stat-icon orange">☁</div>
+                <p>Weather</p>
+                <h2 id="temperature">--°</h2>
+                <small id="weatherSummary">Waiting for data</small>
+            </article>
+
+            <article class="stat-card">
+                <div class="stat-icon purple">◷</div>
+                <p>Last Updated</p>
+                <h2 id="lastUpdated">--</h2>
+                <small>Latest refresh</small>
+            </article>
+
+        </section>
+
+        <!-- Weather -->
+        <section class="weather-section" id="weather">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Weather Overview</h2>
+                    <p>Live weather conditions</p>
+                </div>
+                <span class="live-badge">● LIVE</span>
+            </div>
+
+            <div class="weather-card">
+
+                <div class="weather-main">
+                    <div>
+                        <p id="weatherLocation">Durban, South Africa</p>
+                        <h2 id="weatherTemp">--°C</h2>
+                        <h3 id="weatherDescription">Loading weather...</h3>
+                    </div>
+
+                    <div class="weather-symbol" id="weatherIcon">☀️</div>
+                </div>
+
+                <div class="weather-details">
+                    <div>
+                        <span>Humidity</span>
+                        <strong id="humidity">--%</strong>
+                    </div>
+
+                    <div>
+                        <span>Wind Speed</span>
+                        <strong id="windSpeed">-- km/h</strong>
+                    </div>
+
+                    <div>
+                        <span>Feels Like</span>
+                        <strong id="feelsLike">--°C</strong>
+                    </div>
+
+                    <div>
+                        <span>Coordinates</span>
+                        <strong id="coordinates">--</strong>
+                    </div>
+                </div>
+
+                <div class="weather-search">
+                    <input
+                        type="text"
+                        id="cityInput"
+                        placeholder="Search city..."
+                    >
+                    <button id="weatherSearchBtn">Get Weather</button>
+                </div>
+
+                <p class="weather-status" id="weatherStatus"></p>
+
+            </div>
+        </section>
+
+        <!-- Users -->
+        <section class="users-section" id="users">
+
+            <div class="section-heading">
+                <div>
+                    <h2>API Data Explorer</h2>
+                    <p>Browse and manage fetched user records.</p>
+                </div>
+            </div>
+
+            <div class="filter-bar">
+
+                <input
+                    type="search"
+                    id="searchInput"
+                    placeholder="Search name, email, city..."
+                >
+
+                <select id="cityFilter">
+                    <option value="all">All Cities</option>
+                </select>
+
+                <select id="sortFilter">
+                    <option value="default">Default order</option>
+                    <option value="name">Name A-Z</option>
+                    <option value="name-desc">Name Z-A</option>
+                </select>
+
+                <button id="resetFilters">Reset</button>
+
+            </div>
+
+            <div class="table-wrapper">
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>USER</th>
+                            <th>EMAIL</th>
+                            <th>CITY</th>
+                            <th>COMPANY</th>
+                            <th>WEBSITE</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="userTable">
+                        <tr>
+                            <td colspan="5">Loading API data...</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+            </div>
+
+            <div class="table-footer">
+                <span id="resultsCount">Loading records...</span>
+                <button id="reloadUsers">Reload Data</button>
+            </div>
+
+        </section>
+
+        <footer>
+            <p>© 2026 DataFlow Dashboard. Built with HTML, CSS & JavaScript.</p>
+            <span>Powered by Live APIs</span>
+        </footer>
+
+    </main>
+</div>
+
+<script src="script.js"></script>
 </body>
 </html>
