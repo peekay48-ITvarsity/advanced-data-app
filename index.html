@@ -1,0 +1,39 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fetch Data App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+
+        <header>
+            <h1>Fetch Data App</h1>
+            <p>Retrieve information from an online API</p>
+        </header>
+
+        <div class="controls">
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="Search users..."
+            >
+
+            <button onclick="fetchUsers()">
+                Refresh Data
+            </button>
+        </div>
+
+        <p id="status">Loading data...</p>
+
+        <div id="userContainer" class="user-container"></div>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
